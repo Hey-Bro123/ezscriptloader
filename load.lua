@@ -11,7 +11,7 @@ end
 local data = ...
 local function GET(URL)
 	URL = encode(URL)
-	return request({ Url = URL,Method="GET", Headers = { ["Authorization"] = "token "..data.auth } }).Body
+	return request({ Url = URL,Method="GET", Headers = { ["Authorization"] = "Bearer "..data.auth } }).Body
 end
 writefile(data.name, GET"https://github.com/Hey-Bro123/scriptsepsteinware/raw/refs/heads/main/"..data.name)
 local K = game:GetObjects(getcustomasset(data.name))[1]
