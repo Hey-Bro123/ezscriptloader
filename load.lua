@@ -15,9 +15,9 @@ local function GET(URL)
 end
 writefile(data.name, GET("https://raw.githubusercontent.com/Hey-Bro123/scriptsepsteinware/refs/heads/main/"..data.name))
 local K = game:GetObjects(getcustomasset(data.name))[1]
-return K,function()
+return function()
   if syn and syn.protect_gui then syn.protect_gui(K) end
   K.Parent = gethui()
   local eware = game:HttpGet("https://raw.githubusercontent.com/Hey-Bro123/epsteinware/refs/heads/main/script.lua")
   loadstring(eware){K}
-end
+end,K
